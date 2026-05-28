@@ -1,1 +1,1 @@
-json.array! @admin_users, partial: "admin/users/admin_user", as: :admin_user
+json.array! @users, partial: "admin/users/user", as: :user

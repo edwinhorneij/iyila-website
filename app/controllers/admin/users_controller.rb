@@ -26,7 +26,7 @@ module Admin
 
       respond_to do |format|
         if @user.save
-          format.html { redirect_to @user, notice: "User was successfully created." }
+          format.html { redirect_to admin_user_path(@user), notice: "User created." }
           format.json { render :show, status: :created, location: @user }
         else
           format.html { render :new, status: :unprocessable_content }
@@ -39,7 +39,7 @@ module Admin
     def update
       respond_to do |format|
         if @user.update(user_params)
-          format.html { redirect_to @user, notice: "User was successfully updated.", status: :see_other }
+          format.html { redirect_to admin_user_path(@user), notice: "User updated.", status: :see_other }
           format.json { render :show, status: :ok, location: @user }
         else
           format.html { render :edit, status: :unprocessable_content }
@@ -53,7 +53,7 @@ module Admin
       @user.destroy!
 
       respond_to do |format|
-        format.html { redirect_to users_path, notice: "User was successfully destroyed.", status: :see_other }
+        format.html { redirect_to admin_users_path, notice: "User destroyed.", status: :see_other }
         format.json { head :no_content }
       end
     end
@@ -66,7 +66,7 @@ module Admin
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.expect(user: %i[first_name last_name email_address password password_confirmation])
+      params.expect(user: %i[ first_name last_name email_address password password_confirmation ])
     end
   end
 end
